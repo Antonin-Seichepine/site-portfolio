@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quest · Étude de cas · Antonin Seichepine</title>
+<meta name="description" content="Quest, banque d&#x27;inspiration design avec extension Chrome : cadrage, décisions, ce qui a été confié à l&#x27;IA et repris, retours de deux testeurs.">
+<link rel="canonical" href="https://portfolio.anton1.fr/projets/quest/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://portfolio.anton1.fr/projets/quest/">
+<meta property="og:title" content="Quest · Étude de cas · Antonin Seichepine">
+<meta property="og:description" content="Quest, banque d&#x27;inspiration design avec extension Chrome : cadrage, décisions, ce qui a été confié à l&#x27;IA et repris, retours de deux testeurs.">
+<meta property="og:image" content="https://portfolio.anton1.fr/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Antonin Seichepine · Portfolio">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Quest · Étude de cas · Antonin Seichepine">
+<meta name="twitter:description" content="Quest, banque d&#x27;inspiration design avec extension Chrome : cadrage, décisions, ce qui a été confié à l&#x27;IA et repris, retours de deux testeurs.">
+<meta name="twitter:image" content="https://portfolio.anton1.fr/assets/og-image.jpg">
+<meta name="theme-color" content="#F5F1EA">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu principal</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-name" href="/">Antonin Seichepine</a>
+    <nav aria-label="Navigation principale">
+      <button class="pnav-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <ul class="pnav-links" id="menu">
+        <li><a href="/projets/" aria-current="page">Projets</a></li>
+        <li><a href="/ia/">IA</a></li>
+        <li><a href="/apropos/">À propos</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="contenu">
+<div class="page-head">
+  <div class="halo halo--page" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="label label--mark">Étude de cas · Pilotage</p>
+    <h1>Quest</h1>
+    <p class="lede">Une banque d'inspiration design, avec une extension Chrome pour y ranger une référence en un clic.</p>
+    <div class="btn-row"><a class="arrow-link" href="https://quest.anton1.fr/" target="_blank" rel="noopener">quest.anton1.fr</a></div>
+  </div>
+</div>
+  <div class="wrap">
+    <dl class="meta">
+      <div><dt>Cadre</dt><dd>Projet personnel, commencé en suivant les formations Anthropic</dd></div>
+      <div><dt>Rôle</dt><dd>Cadrage, conception, suivi du développement et mise en ligne, seul</dd></div>
+      <div><dt>Période</dt><dd>Octobre à novembre 2026</dd></div>
+      <div><dt>Statut</dt><dd>En ligne, accès sur invitation</dd></div>
+    </dl>
+  </div>
+  <div class="wrap">
+    <figure class="figure figure--hero">
+  <div class="frame"><img src="/assets/quest-landing.webp" alt="Page d&#x27;accueil de Quest : le titre, le bouton Demander un accès et la grille de références" width="1600" height="900" fetchpriority="high"></div>
+  <figcaption>La page d'accueil de Quest. L'app, elle, reste privée.</figcaption>
+</figure>
+  </div>
+
+<div class="stack-lg" style="margin-top:clamp(56px,8vw,112px)">
+<section class="section block">
+  <div class="wrap grid">
+    <div class="section-head">
+      <p class="label"><span class="num">01</span> Le besoin</p>
+      <div class="section-title">
+        <h2>Des références éparpillées</h2>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="prose">
+        <p>Mes références design étaient éparpillées entre Pinterest, Behance, mes captures d'écran et mes fichiers. Aucun outil ne reliait ces sources, ni ne les rendait faciles à retrouver.</p>
+        <p>Quand je travaille avec une IA, elle a aussi besoin de références pour comprendre ce que je veux. J'ai donc cadré un outil qui réunit tout au même endroit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section block">
+  <div class="wrap grid">
+    <div class="section-head">
+      <p class="label"><span class="num">02</span> Démarche</p>
+      <div class="section-title">
+        <h2>Cadrer avant de construire</h2>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="prose">
+        <p>J'ai choisi ce projet pour m'exercer à planifier et à déléguer, pendant les formations Anthropic. Avant chaque tâche, j'écrivais ce que j'attendais, puis je la confiais à Claude.</p>
+        <p>Un projet Claude gardait mes décisions dans des fichiers .md, relus au début de chaque session. La première version tenait en trois gestes : ajouter une référence, la classer, la retrouver.</p>
+        <p>Le reste est venu ensuite : l'extension Chrome, la mise en ligne, puis le partage entre amis.</p>
+      </div>
+      <table class="table">
+        <thead><tr><th scope="col">Décision</th><th scope="col">Raison</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Une première version en trois gestes</th><td>Claude proposait trop de familles et de champs pour un premier usage.</td></tr>
+          <tr><th scope="row">Deux filtres objectifs : la couleur et la graisse de la typo</th><td>Claude proposait des axes de style, mais une image mélange souvent plusieurs styles.</td></tr>
+          <tr><th scope="row">Un accès sur invitation</th><td>Les images rangées appartiennent à leurs auteurs, la banque reste donc privée.</td></tr>
+          <tr><th scope="row">Clé API côté serveur, double authentification sur l'admin</th><td>Je n'ai pas de formation en sécurité : chaque choix s'appuie sur une recherche documentée.</td></tr>
+          <tr><th scope="row">Pas de Chrome Web Store</th><td>La publication y est payante. L'extension se télécharge depuis l'app.</td></tr>
+          <tr><th scope="row">Un zip « Pour l'IA » présenté comme un brief</th><td>Les images et leurs fiches servent d'exemples à une IA, pas à refaire une image.</td></tr>
+        </tbody>
+      </table>
+      <div class="figs">
+        <figure class="figure ">
+  <div class="frame"><img src="/assets/quest-figma-avant-apres.webp" alt="La maquette de départ, avec beaucoup de familles et de sous-menus, puis l&#x27;interface actuelle, plus courte" width="1200" height="1030" loading="lazy" decoding="async"></div>
+  <figcaption>La maquette de départ, générée dans Figma, puis l'interface d'aujourd'hui.</figcaption>
+</figure>
+        <figure class="figure ">
+  <div class="frame"><img src="/assets/quest-extension.webp" alt="Menu de l&#x27;extension Chrome Quest : sélectionner une zone, ajouter la partie visible, enregistrer une animation, ajouter un fichier" width="732" height="792" loading="lazy" decoding="async"></div>
+  <figcaption>Le menu de l'extension Chrome.</figcaption>
+</figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section block">
+  <div class="wrap grid">
+    <div class="section-head">
+      <p class="label"><span class="num">03</span> Avec l'IA</p>
+      <div class="section-title">
+        <h2>Confié, repris, gardé à la main</h2>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="split split--three">
+        <div>
+          <h3>Confié à Claude</h3>
+          <ul>
+            <li>La première maquette, générée dans Figma par MCP à partir de mes wireframes.</li>
+            <li>L'écriture du code de l'app et de l'extension.</li>
+            <li>Le pré-remplissage des fiches, par Claude Haiku connecté par API.</li>
+            <li>Un rôle de tuteur sur ce que je découvrais : Node.js chez Infomaniak, volumes de recherche, After Effects.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Repris de mon côté</h3>
+          <ul>
+            <li>La maquette, retravaillée et réduite à trois gestes.</li>
+            <li>Chaque rendu, validé sur captures avant d'être poussé sur GitHub.</li>
+            <li>Les fiches pré-remplies : je corrige, et l'IA les réécrit à partir de mes remarques.</li>
+            <li>Les choix de sécurité, vérifiés par une recherche web plutôt que de mémoire.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Gardé à la main</h3>
+          <ul>
+            <li>Le logo, dessiné dans Illustrator : une loupe qui forme le Q.</li>
+            <li>La direction artistique : l'orange réservé aux actions, jamais en texte sur fond clair.</li>
+            <li>Le choix de chaque utilisateur invité.</li>
+          </ul>
+        </div>
+      </div>
+      <figure class="figure ">
+  <div class="frame"><img src="/assets/quest-ia-fiche.webp" alt="Panneau d&#x27;ajout d&#x27;une référence : titre, famille, sous-type, couleurs et J&#x27;aime / J&#x27;aime pas proposés par l&#x27;IA" width="1200" height="1104" loading="lazy" decoding="async"></div>
+  <figcaption>Claude Haiku propose le titre, la famille et les couleurs. Je corrige ce qui ne convient pas.</figcaption>
+</figure>
+    </div>
+  </div>
+</section>
+
+<section class="section block">
+  <div class="wrap grid">
+    <div class="section-head">
+      <p class="label"><span class="num">04</span> Retours</p>
+      <div class="section-title">
+        <h2>Ce que deux testeurs ont changé</h2>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="prose">
+        <p>Au départ, l'outil était fait pour moi, sans regard extérieur. Elisa Saltini et Lilian Maitre, en MMI comme moi, l'ont utilisé puis m'ont fait leurs retours.</p>
+        <ul>
+          <li>« Assets » devient « Éléments graphiques », un nom moins jargon.</li>
+          <li>Les filtres passent d'un bouton à une ligne visible.</li>
+          <li>Une présentation en trois écrans arrive à l'inscription, avec des astuces au bon moment.</li>
+          <li>Le partage de bibliothèques entre amis, où les « J'aime / J'aime pas » restent privés.</li>
+        </ul>
+        <p>Avec deux testeurs, ces retours améliorent la compréhension de l'outil, ils ne mesurent pas son usage.</p>
+      </div>
+      <figure class="figure ">
+  <div class="frame"><img src="/assets/quest-tests-avant-apres.webp" alt="Avant : la famille Assets et un bouton Filtres. Après : la famille Éléments graphiques et les filtres affichés en ligne" width="1200" height="955" loading="lazy" decoding="async"></div>
+  <figcaption>Avant et après les retours : un nom plus clair, des filtres visibles.</figcaption>
+</figure>
+    </div>
+  </div>
+</section>
+
+<section class="section block">
+  <div class="wrap grid">
+    <div class="section-head">
+      <p class="label"><span class="num">05</span> Motion</p>
+      <div class="section-title">
+        <h2>Le film de présentation</h2>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="prose">
+        <p>Pour présenter Quest, j'ai co-construit un film dans After Effects avec Claude. Je lui ai donné mes références motion, puis il m'a servi de tuteur sur les expressions et les courbes.</p>
+        <p>La scène d'ouverture a demandé plusieurs essais de transition entre la loupe et l'interface. J'ai gardé la plus simple : la loupe rétrécit et devient le Q de Quest.</p>
+      </div>
+      <figure class="figure">
+        <div class="frame"><video controls preload="none" playsinline poster="/assets/quest-film-poster.webp" width="1280" height="720">
+          <source src="/assets/quest-film.mp4" type="video/mp4">
+          <a href="/assets/quest-film.mp4">Voir le film de présentation de Quest (MP4)</a>
+        </video></div>
+        <figcaption>Film de présentation, 58 secondes. Musique : « Product Video », The_Mountain (Pixabay).</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section block">
+  <div class="wrap grid">
+    <div class="section-head">
+      <p class="label"><span class="num">06</span> Recul</p>
+      <div class="section-title">
+        <h2>Ce que je referais autrement</h2>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="prose">
+        <p>Je prévoirais dès le cadrage les formats vidéo et les visuels de communication. Sur Quest, un carrousel a été abandonné parce que ses visuels n'étaient pas au bon format.</p>
+        <p>Une question reste ouverte : ce que Quest apporte de plus que Pinterest à d'autres que moi.</p>
+      </div>
+      <div class="note">
+        <p class="label">Cadre et crédits</p>
+        <p class="small">Projet personnel, sans but commercial. Tests : Elisa Saltini et Lilian Maitre. Outils : Figma, Claude, React, PocketBase, Infomaniak, Illustrator, After Effects.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+<div class="next">
+  <div class="wrap">
+    <a href="/projets/octy/"><span class="label">Étude de cas suivante</span><strong>Octy</strong></a>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="brand">
+      <p class="wordmark">Anton<span>1</span></p>
+      <p class="tagline">Piloter et concevoir des projets numériques, du besoin à l'usage.</p>
+    </div>
+    <ul>
+      <li><a href="/projets/quest/">Quest</a></li>
+      <li><a href="/projets/octy/">Octy</a></li>
+      <li><a href="/ia/">Travailler avec l'IA</a></li>
+      <li><a href="/projets/#creation">Création</a></li>
+    </ul>
+    <ul>
+      <li><a href="mailto:contact.aseichepine@gmail.com">contact.aseichepine@gmail.com</a></li>
+      <li><a href="https://linkedin.com/in/antonin-seichepine" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="/mentions-legales/">Mentions légales et confidentialité</a></li>
+      <li><button type="button" id="reopen-cookie-settings">Gérer les cookies</button></li>
+    </ul>
+    <p class="legal">© 2026 Antonin Seichepine · Chef de projet numérique · BUT MMI</p>
+  </div>
+</footer>
+<div class="cookie-banner" id="cookie-banner" role="region" aria-label="Mesure d'audience" hidden>
+  <p>Ce site peut mesurer son audience avec Google Analytics 4. Rien n'est chargé sans votre accord, et un refus ne limite pas l'utilisation du site. <a href="/mentions-legales/#cookies">En savoir plus</a></p>
+  <div class="actions">
+    <button type="button" id="cookie-decline">Refuser</button>
+    <button type="button" id="cookie-accept" class="primary">Accepter</button>
+  </div>
+</div>
+<script src="/js/main.js" defer></script>
+</body>
+</html>

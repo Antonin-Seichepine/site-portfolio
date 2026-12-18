@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travailler avec l'IA · Antonin Seichepine</title>
+<meta name="description" content="Cinq cas concrets : un plugin pour Claude, un agent documentaliste, une veille planifiée, des connecteurs MCP et des scripts. Ce qui est confié à l&#x27;IA, ce qui est repris.">
+<link rel="canonical" href="https://portfolio.anton1.fr/ia/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://portfolio.anton1.fr/ia/">
+<meta property="og:title" content="Travailler avec l&#x27;IA · Antonin Seichepine">
+<meta property="og:description" content="Cinq cas concrets : un plugin pour Claude, un agent documentaliste, une veille planifiée, des connecteurs MCP et des scripts. Ce qui est confié à l&#x27;IA, ce qui est repris.">
+<meta property="og:image" content="https://portfolio.anton1.fr/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Antonin Seichepine · Portfolio">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Travailler avec l&#x27;IA · Antonin Seichepine">
+<meta name="twitter:description" content="Cinq cas concrets : un plugin pour Claude, un agent documentaliste, une veille planifiée, des connecteurs MCP et des scripts. Ce qui est confié à l&#x27;IA, ce qui est repris.">
+<meta name="twitter:image" content="https://portfolio.anton1.fr/assets/og-image.jpg">
+<meta name="theme-color" content="#F5F1EA">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu principal</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-name" href="/">Antonin Seichepine</a>
+    <nav aria-label="Navigation principale">
+      <button class="pnav-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <ul class="pnav-links" id="menu">
+        <li><a href="/projets/">Projets</a></li>
+        <li><a href="/ia/" aria-current="page">IA</a></li>
+        <li><a href="/apropos/">À propos</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="contenu">
+<div class="page-head">
+  <div class="halo halo--page" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="label label--mark">Travailler avec l'IA</p>
+    <h1>Ce que je confie à l'IA, et ce que je reprends</h1>
+    <p class="lede">Je travaille avec l'IA comme avec un collaborateur. Voici cinq cas tirés de mon quotidien, avec leurs limites.</p>
+  </div>
+</div>
+
+<section class="section block" id="plugin">
+  <div class="wrap grid">
+    <div class="section-head">
+      <p class="label"><span class="num">01</span> Plugin</p>
+      <div class="section-title">
+        <h2>anton1-os, mon socle pour Claude</h2>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="prose">
+        <p>anton1-os est un plugin que j'ai construit pour Claude, utilisable dans Cowork et dans Claude Code. Il regroupe ce qui me sert à démarrer un projet : trois skills, un agent et une base de fiches.</p>
+      </div>
+      <dl class="kv">
+        <dt><code>cadrage-projet</code></dt><dd>Découpe le projet, répartit le travail entre l'IA et moi, fixe les critères de « fini ».</dd>
+        <dt><code>mise-en-place-projet</code></dt><dd>Prépare le dossier du projet pour Claude, avec ma validation avant chaque écriture.</dd>
+        <dt><code>suivi-figma</code></dt><dd>Met à jour le Figma de suivi en fin de session, avec ce qui a été validé.</dd>
+      </dl>
+      <div class="split">
+        <div>
+          <h3>Confié à Claude</h3>
+          <ul>
+            <li>L'écriture des fichiers du plugin, après ma validation.</li>
+            <li>Un rôle de tuteur sur l'architecture d'un plugin.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Repris de mon côté</h3>
+          <ul>
+            <li>Le choix de la forme de chaque outil : agent, skill, hook ou simple règle.</li>
+            <li>Un fichier de décisions, où chaque choix garde sa raison et les options écartées.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="prose" style="margin-top:28px">
+        <p>Un exemple de décision : la mise à jour du Figma se lance à la main. Un déclenchement automatique en fin de session ne laissait pas à Claude le temps de travailler.</p>
+        <p>À côté du plugin, j'utilise des skills écrites ou ajustées par mes soins : sécurité, conformité légale, SEO, prompts.</p>
+        <p>Je m'en suis servi pour le portfolio d'Elisa Saltini, à partir de sa maquette. L'intégration a été confiée à un agent cadré, puis j'ai repris le SEO, la sécurité et la conformité légale.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section block" id="documentaliste">
+  <div class="wrap grid">
+    <div class="section-head">
+      <p class="label"><span class="num">02</span> Agent</p>
+      <div class="section-title">
+        <h2>Le documentaliste</h2>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="prose">
+        <p>Claude, Cowork et Claude Code changent vite, et une réponse de mémoire peut être périmée. Le documentaliste répond à mes questions à partir de mes 43 fiches et de la documentation officielle d'Anthropic.</p>
+        <p>Chaque fiche résume un cours ou un tutoriel que j'ai suivi. Leur source est une page Notion, et c'est moi qui valide ce qui y entre.</p>
+      </div>
+      <div class="split">
+        <div>
+          <h3>Confié à l'agent</h3>
+          <ul>
+            <li>Chercher la réponse dans les fiches, puis la vérifier dans la documentation officielle.</li>
+            <li>Rendre une réponse courte, avec ses sources.</li>
+            <li>Me rappeler l'outil que j'ai déjà, avant d'en créer un nouveau.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Ce qu'il ne fait pas</h3>
+          <ul>
+            <li>Il ne crée ni ne modifie aucun fichier.</li>
+            <li>Il ne répond pas de mémoire quand la documentation peut trancher.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note">
+        <p class="label">Limite constatée</p>
+        <p>Dans Cowork, l'agent n'a pas d'outil de recherche dans les fichiers. Sa méthode prévoit ce cas : il parcourt l'index des fiches, puis ouvre celles qui mentionnent le sujet.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section block" id="taches">
+  <div class="wrap grid">
+    <div class="section-head">
+      <p class="label"><span class="num">03</span> Tâches planifiées</p>
+      <div class="section-title">
+        <h2>Une veille qui attend mon accord</h2>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="prose">
+        <p>Le 1er et le 15 du mois, une tâche planifiée compare mes fiches à la documentation d'Anthropic. Elle travaille seule jusqu'à l'aperçu des corrections, puis s'arrête et attend.</p>
+      </div>
+      <ol class="steps">
+        <li>Elle relève les écarts et propose une correction, avec la citation exacte et le lien.</li>
+        <li>Le documentaliste vérifie que chaque citation figure mot pour mot sur la page.</li>
+        <li>La tâche m'affiche un aperçu et attend ma réponse. Sans réponse, rien n'est écrit.</li>
+        <li>Après mon accord, elle corrige la page Notion, puis régénère les fiches concernées.</li>
+        <li>Elle demande un second accord avant de publier la nouvelle version du plugin.</li>
+      </ol>
+      <div class="prose" style="margin-top:28px">
+        <p>Au passage du 16 décembre 2026, j'ai validé 16 corrections dans 9 fiches, dont deux reformulées par mes soins.</p>
+      </div>
+      <div class="note">
+        <p class="label">Limite constatée</p>
+        <p>Ce jour-là, la lecture des pages par Chrome s'est bloquée sur une demande d'autorisation. Le documentaliste a terminé sur des copies brutes des pages, et le rapport le signale.</p>
+      </div>
+      <div class="note">
+        <p class="label">Essayé, puis arrêté</p>
+        <p>En septembre 2026, j'avais lancé deux tâches de veille écrite, une par jour. Je les ai arrêtées en décembre, parce que je ne lisais plus ce format le matin. Je teste à la place une version audio, à écouter en voiture.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section block" id="mcp">
+  <div class="wrap grid">
+    <div class="section-head">
+      <p class="label"><span class="num">04</span> MCP</p>
+      <div class="section-title">
+        <h2>Claude relié à mes logiciels</h2>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="prose">
+        <p>Les connecteurs MCP relient Claude aux logiciels où se fait le travail. Je m'en sers surtout avec Figma et Notion.</p>
+      </div>
+      <dl class="kv">
+        <dt>Figma</dt><dd>Sur Quest, la première maquette a été générée dans Figma à partir de mes wireframes. Claude proposait trop de familles et de champs : je l'ai réduite à trois gestes.</dd>
+        <dt>Figma, en suivi</dt><dd>Chaque projet a un fichier Figma de suivi. Une skill y range, en fin de session, ce qui a été validé.</dd>
+        <dt>Notion</dt><dd>Notion est la source de mes fiches. La tâche de veille y écrit seulement les corrections que j'ai validées.</dd>
+        <dt>Notion, en projet</dt><dd>Sur Olyvia, un projet de cours, l'espace Notion du groupe était relié à Claude.</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="section block" id="scripts">
+  <div class="wrap grid">
+    <div class="section-head">
+      <p class="label"><span class="num">05</span> Scripts</p>
+      <div class="section-title">
+        <h2>Quand une tâche se répète</h2>
+      </div>
+    </div>
+    <div class="section-body">
+      <dl class="kv">
+        <dt>After Effects</dt><dd>Pour le film de Quest, des scripts .jsx montent les scènes dans After Effects. Claude les a écrits à partir de mes références motion. Les transitions et le son, je les ai réglés dans le logiciel.</dd>
+        <dt>Windows</dt><dd>Pour trier mes playlists Spotify, un script PowerShell garde mes raccourcis clavier actifs hors de la fenêtre de l'app.</dd>
+      </dl>
+      <div class="note">
+        <p class="label">Limite constatée</p>
+        <p>L'import en masse des playlists a buté sur le quota de l'API Spotify. L'app compte désormais ses requêtes pour mesurer ce seuil.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section block" id="formation">
+  <div class="wrap grid">
+    <div class="section-head">
+      <p class="label"><span class="num">06</span> Formation</p>
+      <div class="section-title">
+        <h2>Comment je me forme</h2>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="prose">
+        <p>Je suis les cours d'Anthropic : AI Fluency: Framework &amp; Foundations, AI Fluency for Builders, Claude Code in Action. Après chaque cours, Claude m'interroge, puis on rédige une fiche courte sur ce qui me manquait.</p>
+        <p>Aucun gain de temps n'est chiffré sur cette page : je ne l'ai pas mesuré.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="next">
+  <div class="wrap">
+    <a href="/projets/quest/"><span class="label">L'IA dans un projet</span><strong>Quest</strong></a>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="brand">
+      <p class="wordmark">Anton<span>1</span></p>
+      <p class="tagline">Piloter et concevoir des projets numériques, du besoin à l'usage.</p>
+    </div>
+    <ul>
+      <li><a href="/projets/quest/">Quest</a></li>
+      <li><a href="/projets/octy/">Octy</a></li>
+      <li><a href="/ia/">Travailler avec l'IA</a></li>
+      <li><a href="/projets/#creation">Création</a></li>
+    </ul>
+    <ul>
+      <li><a href="mailto:contact.aseichepine@gmail.com">contact.aseichepine@gmail.com</a></li>
+      <li><a href="https://linkedin.com/in/antonin-seichepine" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="/mentions-legales/">Mentions légales et confidentialité</a></li>
+      <li><button type="button" id="reopen-cookie-settings">Gérer les cookies</button></li>
+    </ul>
+    <p class="legal">© 2026 Antonin Seichepine · Chef de projet numérique · BUT MMI</p>
+  </div>
+</footer>
+<div class="cookie-banner" id="cookie-banner" role="region" aria-label="Mesure d'audience" hidden>
+  <p>Ce site peut mesurer son audience avec Google Analytics 4. Rien n'est chargé sans votre accord, et un refus ne limite pas l'utilisation du site. <a href="/mentions-legales/#cookies">En savoir plus</a></p>
+  <div class="actions">
+    <button type="button" id="cookie-decline">Refuser</button>
+    <button type="button" id="cookie-accept" class="primary">Accepter</button>
+  </div>
+</div>
+<script src="/js/main.js" defer></script>
+</body>
+</html>

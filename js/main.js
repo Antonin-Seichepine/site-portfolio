@@ -1,17 +1,15 @@
-// Antonin Seichepine - Portfolio
-// Menu mobile + filtres de la page Projets + bannière cookies
+// Antonin Seichepine · Portfolio
+// Menu mobile + consentement à la mesure d'audience (Google Analytics 4)
 
 document.addEventListener('DOMContentLoaded', function () {
   // Menu mobile
   var toggle = document.querySelector('.pnav-toggle');
   var links = document.querySelector('.pnav-links');
   if (toggle && links) {
-    function setMenuOpen(open) {
+    var setMenuOpen = function (open) {
       links.classList.toggle('open', open);
-      toggle.classList.toggle('open', open);
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    }
-
+    };
     toggle.addEventListener('click', function () {
       setMenuOpen(!links.classList.contains('open'));
     });
@@ -23,9 +21,9 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // Consentement GA4 et contenus externes facultatifs (mode basique)
+  // Consentement GA4 : rien n'est chargé avant un accord explicite.
   var CONSENT_KEY = 'cookie_consent';
-  var CONSENT_VERSION = 3;
+  var CONSENT_VERSION = 4;
   var CONSENT_DURATION_MONTHS = 6;
   var GA_MEASUREMENT_ID = 'G-J38ZWT67FQ';
   var GA_SCRIPT_ID = 'google-analytics-gtag';
@@ -36,62 +34,41 @@ document.addEventListener('DOMContentLoaded', function () {
   var acceptBtn = document.getElementById('cookie-accept');
   var declineBtn = document.getElementById('cookie-decline');
   var reopenBtn = document.getElementById('reopen-cookie-settings');
-  var externalConsentBtns = document.querySelectorAll('[data-open-cookie-settings]');
-
-  function removeStoredConsent() {
-    try { localStorage.removeItem(CONSENT_KEY); } catch (e) {}
-  }
 
   function readConsent() {
-    var rawConsent = null;
-    try { rawConsent = localStorage.getItem(CONSENT_KEY); } catch (e) {}
-    if (!rawConsent) return null;
-
+    var raw = null;
+    try { raw = localStorage.getItem(CONSENT_KEY); } catch (e) { return null; }
+    if (!raw) return null;
     try {
-      var consent = JSON.parse(rawConsent);
-      var expiresAt = Date.parse(consent.expiresAt);
-      var isValid = consent &&
+      var consent = JSON.parse(raw);
+      var valid = consent &&
         consent.version === CONSENT_VERSION &&
         (consent.analytics === 'granted' || consent.analytics === 'denied') &&
-        (consent.externalContent === 'granted' || consent.externalContent === 'denied') &&
-        typeof consent.decidedAt === 'string' &&
         typeof consent.expiresAt === 'string' &&
-        Number.isFinite(expiresAt) &&
-        expiresAt > Date.now();
-
-      if (isValid) return consent;
-    } catch (e) {
-      // Les anciennes valeurs et versions sont volontairement considérées
-      // comme obsolètes afin de redemander un consentement éclairé.
-    }
-
-    removeStoredConsent();
+        Date.parse(consent.expiresAt) > Date.now();
+      if (valid) return consent;
+    } catch (e) {}
+    // Choix absent, expiré ou d'une ancienne version : on redemande.
+    try { localStorage.removeItem(CONSENT_KEY); } catch (e) {}
     return null;
   }
 
-  function saveConsent(analyticsStatus, externalContentStatus) {
+  function saveConsent(analyticsStatus) {
     var decidedAt = new Date();
     var expiresAt = new Date(decidedAt.getTime());
     expiresAt.setUTCMonth(expiresAt.getUTCMonth() + CONSENT_DURATION_MONTHS);
-
     var consent = {
       version: CONSENT_VERSION,
       analytics: analyticsStatus,
-      externalContent: externalContentStatus,
       decidedAt: decidedAt.toISOString(),
       expiresAt: expiresAt.toISOString()
     };
-
     try { localStorage.setItem(CONSENT_KEY, JSON.stringify(consent)); } catch (e) {}
     return consent;
   }
 
   function hasAnalyticsConsent(consent) {
     return Boolean(consent && consent.version === CONSENT_VERSION && consent.analytics === 'granted');
-  }
-
-  function hasExternalContentConsent(consent) {
-    return Boolean(consent && consent.version === CONSENT_VERSION && consent.externalContent === 'granted');
   }
 
   function expireCookie(name, domain) {
@@ -107,7 +84,6 @@ document.addEventListener('DOMContentLoaded', function () {
     }).filter(function (name) {
       return name === '_ga' || name.indexOf('_ga_') === 0;
     });
-
     var domains = [''];
     var hostnameParts = window.location.hostname.split('.');
     while (hostnameParts.length > 1) {
@@ -115,7 +91,6 @@ document.addEventListener('DOMContentLoaded', function () {
       domains.push(domain, '.' + domain);
       hostnameParts.shift();
     }
-
     cookieNames.forEach(function (name) {
       domains.forEach(function (domain) { expireCookie(name, domain); });
     });
@@ -123,7 +98,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function disableGoogleAnalytics() {
     window[GA_DISABLE_FLAG] = true;
-
     if (typeof window.gtag === 'function') {
       window.gtag('consent', 'update', {
         analytics_storage: 'denied',
@@ -132,7 +106,6 @@ document.addEventListener('DOMContentLoaded', function () {
         ad_personalization: 'denied'
       });
     }
-
     deleteGoogleAnalyticsCookies();
   }
 
@@ -171,7 +144,6 @@ document.addEventListener('DOMContentLoaded', function () {
     script.id = GA_SCRIPT_ID;
     script.async = true;
     script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_MEASUREMENT_ID);
-    script.setAttribute('data-consent-category', 'analytics');
     script.addEventListener('error', function () {
       window[GA_LOADED_FLAG] = false;
       script.remove();
@@ -179,53 +151,11 @@ document.addEventListener('DOMContentLoaded', function () {
     document.head.appendChild(script);
   }
 
-  function hasLoadedInstagramContent() {
-    return Boolean(document.querySelector('[data-instagram-iframe]'));
-  }
-
-  function disableExternalContent() {
-    document.querySelectorAll('[data-instagram-embed]').forEach(function (container) {
-      var iframe = container.querySelector('[data-instagram-iframe]');
-      var placeholder = container.querySelector('[data-instagram-placeholder]');
-      if (iframe) iframe.remove();
-      if (placeholder) placeholder.style.display = 'flex';
-    });
-  }
-
-  function loadExternalContent(consent) {
-    if (!hasExternalContentConsent(consent)) return;
-
-    document.querySelectorAll('[data-instagram-embed]').forEach(function (container) {
-      if (container.querySelector('[data-instagram-iframe]')) return;
-
-      var source = container.getAttribute('data-instagram-src');
-      if (!source) return;
-
-      var placeholder = container.querySelector('[data-instagram-placeholder]');
-      var iframe = document.createElement('iframe');
-      iframe.src = source;
-      iframe.title = 'Page Instagram MSY Workshop - aperçu';
-      iframe.loading = 'lazy';
-      iframe.referrerPolicy = 'no-referrer-when-downgrade';
-      iframe.setAttribute('data-instagram-iframe', '');
-      iframe.style.cssText = 'width:100%;height:100%;border:0;display:block;';
-
-      if (placeholder) placeholder.style.display = 'none';
-      container.appendChild(iframe);
-    });
-  }
-
   function applyConsent(consent) {
     if (hasAnalyticsConsent(consent)) {
       loadGoogleAnalytics(consent);
     } else {
       disableGoogleAnalytics();
-    }
-
-    if (hasExternalContentConsent(consent)) {
-      loadExternalContent(consent);
-    } else {
-      disableExternalContent();
     }
   }
 
@@ -245,24 +175,17 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (acceptBtn) {
       acceptBtn.addEventListener('click', function () {
-        var consent = saveConsent('granted', 'granted');
-        applyConsent(consent);
+        applyConsent(saveConsent('granted'));
         banner.hidden = true;
       });
     }
 
     if (declineBtn) {
       declineBtn.addEventListener('click', function () {
-        var optionalContentWasLoaded = Boolean(
-          window[GA_LOADED_FLAG] ||
-          document.getElementById(GA_SCRIPT_ID) ||
-          hasLoadedInstagramContent()
-        );
-        var consent = saveConsent('denied', 'denied');
-        applyConsent(consent);
+        var analyticsWasLoaded = Boolean(window[GA_LOADED_FLAG] || document.getElementById(GA_SCRIPT_ID));
+        applyConsent(saveConsent('denied'));
         banner.hidden = true;
-
-        if (optionalContentWasLoaded) {
+        if (analyticsWasLoaded) {
           window.setTimeout(function () { window.location.reload(); }, 0);
         }
       });
@@ -271,63 +194,5 @@ document.addEventListener('DOMContentLoaded', function () {
 
   if (reopenBtn) {
     reopenBtn.addEventListener('click', openConsentSettings);
-  }
-
-  externalConsentBtns.forEach(function (button) {
-    button.addEventListener('click', openConsentSettings);
-  });
-
-  // Filtres Projets (Tout / Études de cas / Créations)
-  var filterBtns = document.querySelectorAll('.fbtn[data-filter]');
-  if (filterBtns.length) {
-    var cases = document.querySelector('[data-group="cases"]');
-    var creations = document.querySelector('[data-group="creations"]');
-    filterBtns.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        filterBtns.forEach(function (b) { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); });
-        btn.classList.add('on');
-        btn.setAttribute('aria-pressed', 'true');
-        var f = btn.getAttribute('data-filter');
-        if (cases) cases.style.display = (f === 'all' || f === 'cases') ? '' : 'none';
-        if (creations) creations.style.display = (f === 'all' || f === 'creations') ? '' : 'none';
-      });
-    });
-  }
-
-  // Formulaire de contact (Formspree) - envoi en AJAX pour rester sur la page
-  var contactForm = document.getElementById('contact-form');
-  if (contactForm) {
-    contactForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var status = document.getElementById('contact-form-status');
-      var submitBtn = contactForm.querySelector('button[type="submit"]');
-      var data = new FormData(contactForm);
-      if (submitBtn) submitBtn.disabled = true;
-      fetch(contactForm.action, {
-        method: 'POST',
-        body: data,
-        headers: { 'Accept': 'application/json' }
-      }).then(function (response) {
-        if (status) {
-          if (response.ok) {
-            contactForm.reset();
-            status.textContent = 'Message envoye, merci ! Je reponds vite.';
-            status.style.color = 'var(--color-green)';
-          } else {
-            status.textContent = 'Une erreur est survenue. Reessayez ou ecrivez-moi directement par email.';
-            status.style.color = '#c0392b';
-          }
-          status.style.display = 'block';
-        }
-      }).catch(function () {
-        if (status) {
-          status.textContent = 'Une erreur est survenue. Reessayez ou ecrivez-moi directement par email.';
-          status.style.color = '#c0392b';
-          status.style.display = 'block';
-        }
-      }).finally(function () {
-        if (submitBtn) submitBtn.disabled = false;
-      });
-    });
   }
 });
